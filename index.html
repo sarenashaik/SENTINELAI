@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENTINEL AI | Command Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-box">
+      <div class="auth-brand"><h1>SENTINEL<span> AI</span></h1><p>INDUSTRIAL INTELLIGENCE PLATFORM</p></div>
+      <div class="auth-heading"><h2>Welcome to SENTINEL AI</h2><p>Register to access your industrial safety demonstration dashboard.</p></div>
+      <form id="registerForm">
+        <label for="userName">Full Name</label><input type="text" id="userName" placeholder="Enter your name" required>
+        <label for="userAge">Age (optional)</label><input type="number" id="userAge" placeholder="Enter your age" min="13" max="120">
+        <label for="userEmail">Email Address</label><input type="email" id="userEmail" placeholder="Enter your email" required>
+        <label for="userPassword">Password</label><input type="password" id="userPassword" placeholder="Demo only — do not use a real password" minlength="8" required>
+        <button type="submit" class="auth-button">OPEN DEMO DASHBOARD →</button>
+        <p class="auth-message" id="authMessage"></p>
+      </form>
+      <p class="auth-footer">DEMO REGISTRATION ONLY · NO ACCOUNT IS CREATED</p>
+    </div>
+  </section>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><h1>SENTINEL<span>AI</span></h1><p>INDUSTRIAL INTELLIGENCE</p></div>
+      <p class="menu-title">MAIN MENU</p>
+      <nav>
+        <a class="active" href="#overview">◈ Dashboard</a>
+        <a href="#machines">▦ Machine Monitoring</a>
+        <a href="#liveMonitoring">◉ Real-Time Monitoring</a>
+        <a href="#analysis">⌁ Predictive Analysis</a>
+        <a href="#alerts">⚠ Safety Alerts</a>
+        <a href="#intelligence">✧ AI Intelligence</a>
+        <a href="#reports">▤ Reports</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo interface online</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">INDUSTRIAL OPERATIONS</p><h2>Command Center</h2></div><div class="top-status"><span class="status-dot"></span> DEMO MODE</div></header>
+
+      <section id="overview">
+        <div class="welcome"><div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>Industrial Safety Intelligence</h2><p>Monitor simulated machine conditions and review illustrative risk indicators.</p></div><div class="date-label">SENTINEL AI / VERSION 1.1</div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><p>DEMO MACHINES</p><h3 id="overviewMachineCount">03</h3><span>Configured sample units</span></div>
+          <div class="stat-card"><p>INTERFACE STATUS</p><h3 class="healthy">ONLINE</h3><span>Browser demonstration</span></div>
+          <div class="stat-card"><p>ACTIVE ALERTS</p><h3 id="activeAlertCount">00</h3><span>Current demo alerts</span></div>
+          <div class="stat-card"><p>ANALYTICS MODULES</p><h3>04</h3><span>Demonstration modules</span></div>
+        </div>
+      </section>
+
+      <section id="machines" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">EQUIPMENT STATUS</p><h2>Machine Health Monitoring</h2></div><span class="demo-label">SIMULATED SENSOR DATA</span></div>
+        <div class="machine-control-panel">
+          <div class="control-header"><h3>Machine Control Center</h3><span class="demo-label">DEMO READINGS</span></div>
+          <label for="machineSelect">Select machine</label>
+          <select id="machineSelect"><option value="0">Machine 01 - Motor Unit</option><option value="1">Machine 02 - Pump Unit</option><option value="2">Machine 03 - Motor Unit</option></select>
+          <div class="machine-card">
+            <div class="machine-top"><span id="machineType">01 / MOTOR UNIT</span><span id="machineStatus" class="normal">NORMAL</span></div>
+            <h3 id="machineName">Machine 01</h3>
+            <div class="metric"><span>Temperature</span><strong id="temperature">62 °C</strong></div>
+            <div class="metric"><span>Vibration</span><strong id="vibration">2.4 mm/s</strong></div>
+            <div class="metric"><span>Rotational speed</span><strong id="machineRPM">1450 RPM</strong></div>
+            <div class="metric metric-stack"><span>Condition analysis</span><p id="machineAnalysis">Readings are within the illustrative normal range.</p></div>
+            <button id="generateReading" type="button">Generate Demo Reading</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel monitor-section" id="liveMonitoring">
+        <div class="section-heading"><div><p class="eyebrow">LIVE EQUIPMENT INTELLIGENCE</p><h2>Real-Time Monitoring Dashboard</h2><p>Observe changing simulated sensor readings.</p></div><span class="demo-label">SIMULATION</span></div>
+        <div class="live-toolbar"><div><span class="live-dot"></span><strong id="monitorConnection">SIMULATION STOPPED</strong></div><div class="live-buttons"><button id="startMonitor" type="button">Start Monitoring</button><button id="stopMonitor" type="button" class="secondary-button">Stop Monitoring</button><button id="generateLiveReading" type="button" class="secondary-button">Generate Reading</button></div></div>
+        <label for="liveMachineSelect">Select monitored machine</label>
+        <select id="liveMachineSelect"><option value="0">Machine 01 - Motor Unit</option><option value="1">Machine 02 - Pump Unit</option><option value="2">Machine 03 - Motor Unit</option></select>
+        <p id="lastUpdated" class="last-updated">Last updated: Waiting for readings</p>
+        <div class="live-grid">
+          <div class="live-card"><p>TEMPERATURE</p><h2 id="liveTemperature">-- °C</h2><span>Simulated sensor reading</span></div>
+          <div class="live-card"><p>VIBRATION</p><h2 id="liveVibration">-- mm/s</h2><span>Simulated sensor reading</span></div>
+          <div class="live-card"><p>ROTATIONAL SPEED</p><h2 id="liveRPM">-- RPM</h2><span>Simulated sensor reading</span></div>
+          <div class="live-card"><p>MACHINE CONDITION</p><h2 id="liveHealth">WAITING</h2><span>Demo status</span></div>
+        </div>
+        <div class="analysis-result"><h3>Monitoring Analysis</h3><p id="liveAnalysis">Generate a reading to view the condition summary.</p></div>
+        <div class="analysis-result"><h3>Temperature History</h3><div id="temperatureHistory" class="history-chart"><span class="history-empty">No history yet</span></div></div>
+        <div class="analysis-result"><h3>Recent Sensor Readings</h3><div class="table-scroll"><table><thead><tr><th>Time</th><th>Temperature</th><th>Vibration</th><th>RPM</th><th>Status</th></tr></thead><tbody id="readingHistory"><tr><td colspan="5">No readings generated yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="analysis" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">CONDITION ASSESSMENT</p><h2>Predictive Maintenance Center</h2><p>Rule-based demonstration condition index.</p></div><span class="demo-label">ILLUSTRATIVE MODEL</span></div>
+        <div class="machine-control-panel"><h3>Select machine</h3><select id="predictionMachine"><option value="0">Machine 01 - Motor Unit</option><option value="1">Machine 02 - Pump Unit</option><option value="2">Machine 03 - Motor Unit</option></select><button id="analyzePrediction" type="button">Analyze Machine Condition</button></div>
+        <div class="live-grid three-grid">
+          <div class="live-card"><p>CONDITION RISK INDEX</p><h2 id="riskScore">--</h2><span id="riskLevel">Awaiting analysis</span></div>
+          <div class="live-card"><p>MACHINE TEMPERATURE</p><h2 id="predictionTemp">-- °C</h2><span>Latest demo reading</span></div>
+          <div class="live-card"><p>MACHINE VIBRATION</p><h2 id="predictionVibration">-- mm/s</h2><span>Latest demo reading</span></div>
+        </div>
+        <div class="analysis-result"><h3>Risk Analysis</h3><p id="riskExplanation">Select a machine and run the analysis.</p><h3 class="subheading">Maintenance Guidance</h3><p id="maintenanceRecommendation">Guidance will appear here.</p></div>
+        <p class="disclaimer">The condition risk index is calculated from illustrative rules. It is not a failure probability, trained machine-learning output, or certified safety assessment.</p>
+      </section>
+
+      <section id="alerts" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">EVENT MANAGEMENT</p><h2>Safety Alerts Center</h2><p>Notifications generated from demo readings.</p></div></div>
+        <div class="alert-summary"><div class="alert-stat"><h3 id="totalAlerts">0</h3><p>Total alerts</p></div><div class="alert-stat"><h3 id="highRiskAlerts">0</h3><p>High risk</p></div><div class="alert-stat"><h3 id="warningAlerts">0</h3><p>Warnings</p></div></div>
+        <div class="alert-list-container"><h3>Alert History</h3><div id="alertList"><p class="empty-alert">No alerts generated yet.</p></div></div>
+      </section>
+
+      <section id="intelligence" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">SYSTEM-WIDE ANALYTICS</p><h2>AI Intelligence Dashboard</h2><p>Comparative insights based on the current simulated machine readings.</p></div><span class="demo-label">DEMO ANALYTICS</span></div>
+        <div class="live-grid three-grid">
+          <div class="live-card"><p>MACHINES ANALYZED</p><h2 id="totalMachinesAI">03</h2><span>Configured sample units</span></div>
+          <div class="live-card"><p>AVERAGE TEMPERATURE</p><h2 id="averageTemperature">-- °C</h2><span>Across demo machines</span></div>
+          <div class="live-card"><p>AVERAGE VIBRATION</p><h2 id="averageVibration">-- mm/s</h2><span>Across demo machines</span></div>
+        </div>
+        <div class="analysis-result"><h3>Machine Performance Comparison</h3><div id="machineComparison" class="comparison-grid"><p>Machine comparison will appear here.</p></div></div>
+        <div class="analysis-result"><div class="report-heading"><h3>Intelligence Report</h3><button id="generateAIReport" type="button">Generate Intelligence Report</button></div><div id="aiReport"><p>Generate a report to view system-wide insights.</p></div></div>
+      </section>
+
+      <section id="reports" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">DOCUMENTATION</p><h2>Reports & Export</h2><p>Create a printable summary of the current demonstration data.</p></div></div>
+        <div class="report-export"><div><h3>SENTINEL AI Demonstration Report</h3><p>Includes current machine readings, condition indices, and alert summary.</p></div><button id="downloadPDFReport" type="button">Export Report as PDF</button></div>
+        <p class="disclaimer">Selecting Export opens your browser's print window. Choose “Save as PDF” as the destination. The report is a demonstration only and must not be used for operational safety decisions.</p>
+      </section>
+
+      <footer>SENTINEL AI · INDUSTRIAL SAFETY INTELLIGENCE · DEMONSTRATION PROTOTYPE</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
